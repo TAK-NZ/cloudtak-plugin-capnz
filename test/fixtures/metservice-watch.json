@@ -1,0 +1,70 @@
+{
+  "id": "2.49.0.0.554.0.severeweather.nz.20260417084015053.7-center",
+  "properties": {
+    "callsign": "Heavy Rain Watch",
+    "center": [
+      173.6646596804085,
+      -35.10501125298074,
+      0
+    ],
+    "extensions": {
+      "cap": {
+        "_attributes": {
+          "version": "1",
+          "identifier": "2.49.0.0.554.0.severeweather.nz.20260417084015053.7",
+          "sender": "https://www.metservice.com",
+          "msgType": "Update",
+          "status": "Actual",
+          "sent": "2026-04-17T08:40:15.000Z",
+          "highPriority": false,
+          "signature": "valid",
+          "scope": "Public",
+          "certificateExpires": "2026-10-20T22:45:56.000Z",
+          "channel": "Metservice Public CAP Alerts",
+          "rights": "Copyright Meteorological Service of New Zealand Limited, 2026. Licensed under Creative Commons BY 4.0."
+        },
+        "info": {
+          "_attributes": {
+            "category": "Met",
+            "event": "rain",
+            "urgency": "Future",
+            "severity": "Minor",
+            "certainty": "Possible",
+            "responseType": "Monitor",
+            "onset": "2026-04-18T09:00:00.000Z",
+            "expires": "2026-04-18T17:00:00.000Z",
+            "senderName": "Meteorological Service of New Zealand Limited",
+            "web": "https://metservice.com/warnings/home",
+            "colour": "#FFEB18",
+            "colourName": "Yellow",
+            "nextUpdate": "2026-04-17T22:00:00.000Z",
+            "chanceOfUpgrade": "Moderate"
+          },
+          "headline": {
+            "_text": "Heavy Rain Watch"
+          },
+          "description": {
+            "_text": "Periods of heavy rain with possible thunderstorms, and amounts may approach warning criteria in localised areas. Chance of upgrading to a Warning: Moderate."
+          },
+          "instruction": {
+            "_text": "Action: Monitor for updates."
+          },
+          "area": {
+            "_attributes": {
+              "description": "Northern and eastern parts of Northland north of Whangarei",
+              "polygons": "1",
+              "circles": "0"
+            }
+          }
+        },
+        "reference": {
+          "_attributes": {
+            "sender": "https://www.metservice.com",
+            "identifier": "2.49.0.0.554.0.severeweather.nz.20260416215217405.5",
+            "sent": "2026-04-16T21:52:17.000Z"
+          }
+        }
+      }
+    }
+  }
+}

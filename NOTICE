@@ -13,14 +13,15 @@ This project is not affiliated with, endorsed by or sponsored by any of them or 
 It shows alerts that etl-capnz takes from their CAP feeds, and the tab names the issuer and the feed and
 passes the text of an alert on as it was written. The plugin does not call the feeds itself.
 
-Alerts are information, and the publisher's own channels are the authority. The tab says what is known of
-an alert's digital signature, which is not a guarantee that the alert is current or complete.
+Alerts are information, and the publisher's own channels are the authority. The tab says whether an alert
+matches its digital signature, which is not a guarantee that the alert is current or complete, or who signed it.
 
 Artwork and test material
 This repository contains no artwork. The icons are from @tabler/icons-vue. The fixtures in test/fixtures
-are the example alert of the MetService CAP Feed User Guide v1.2, an Emergency Mobile Alert that NEMA
-released under the Official Information Act 1982 (response OIA-2025/26-0064), and alerts made for the tests.
-The signed fixtures were signed with a key made for the tests, which was not kept.
+are two alerts that MetService serves from its CAP feed, which are the examples of its CAP Feed User Guide
+v1.2 (Copyright Meteorological Service of New Zealand Limited, licensed under Creative Commons BY 4.0), an
+Emergency Mobile Alert that NEMA released under the Official Information Act 1982 (response OIA-2025/26-0064),
+and alerts made for the tests, one of which has the text of a MetService alert changed.
 
 Third-party material
 The plugin uses icons from @tabler/icons-vue (MIT, https://tabler.io/icons), which is a dependency of

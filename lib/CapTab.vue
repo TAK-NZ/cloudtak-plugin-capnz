@@ -13,12 +13,13 @@
             :description='`This marker uses alert version ${result.unsupportedVersion}. This plugin reads version ${SUPPORTED_VERSION}.`'
         />
         <template v-else>
-            <!-- A signature that does not match is the one thing that is said before anything else -->
+            <!-- A signature that does not match is the one thing about the signature that is said before anything else. It is not said in red:
+                 MetService calls its signature a courtesy, and it has let its certificate lapse -->
             <TablerInlineAlert
                 v-if='alert.signature === "invalid"'
-                severity='danger'
-                title='The signature does not match this alert'
-                :description='`It may have been changed after ${issuer} issued it. Check it with ${issuer} before you rely on it.`'
+                severity='warning'
+                title='This alert does not match its signature'
+                :description='`That can happen when the publisher makes a mistake, or when the alert was changed after it was issued. If this alert matters to a decision, check it with ${issuer}.`'
             />
 
             <div class='d-flex align-items-center gap-2 mb-2 small text-secondary'>
@@ -27,12 +28,6 @@
                     :style='`background-color: ${firstColour}`'
                 />
                 <span v-text='issuer' />
-                <IconShieldCheck
-                    v-if='alert.signature === "verified"'
-                    :size='16'
-                    class='text-green'
-                    title='Signature verified'
-                />
             </div>
 
             <div
@@ -80,6 +75,7 @@
                         {{ alert.rights }}
                     </div>
                     <div
+                        v-if='note'
                         class='sig'
                         :class='`sig-${note.tone}`'
                     >
@@ -151,7 +147,7 @@ const firstColour = computed(() => firstInfo.value?.colour ?? '#8d949c');
 const web = computed(() => blocks.value.map((b) => b.web).find(Boolean));
 
 const note = computed(() => signatureNote(alert.value));
-const noteIcon = computed(() => ({ good: IconShieldCheck, quiet: IconShield, warn: IconShieldOff, bad: IconShieldX })[note.value.tone]);
+const noteIcon = computed(() => note.value ? ({ ok: IconShieldCheck, quiet: IconShield, warn: IconShieldOff, bad: IconShieldX })[note.value.tone] : IconShield);
 </script>
 
 <style scoped>
@@ -195,14 +191,11 @@ const noteIcon = computed(() => ({ good: IconShieldCheck, quiet: IconShield, war
     gap: 4px;
     margin-top: 4px;
 }
-.sig-good {
-    color: var(--tblr-green, #2fb344);
-}
 .sig-warn {
     color: var(--tblr-yellow, #f59f00);
 }
 .sig-bad {
-    color: var(--tblr-red, #d63939);
+    color: var(--tblr-yellow, #f59f00);
     font-weight: 600;
 }
 /* On a touch screen a button is at least as high as Apple and Google ask a target to be */

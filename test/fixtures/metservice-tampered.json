@@ -19,11 +19,9 @@
           "highPriority": false,
           "signature": "invalid",
           "scope": "Public",
-          "signerSubject": "C=NZ, O=TEST ONLY - not a real alerting authority, CN=cap.signer.test.invalid",
-          "certificateFingerprint": "65fd7dbf9f007dc5eb62c98c2a5e06fa3aba50bda5c87d5ebda92ff30a03ce10",
-          "keyFingerprint": "1b6e6df6cbb0b5fa244a9cd6c3f974b3165c35bbe7eed7a9b0faec503f1e5351",
-          "signatureReason": "the signature does not match the alert",
-          "channel": "Metservice Public CAP Alerts"
+          "certificateExpires": "2026-10-20T22:45:56.000Z",
+          "channel": "Metservice Public CAP Alerts",
+          "rights": "Copyright Meteorological Service of New Zealand Limited, 2026. Licensed under Creative Commons BY 4.0."
         },
         "info": {
           "_attributes": {

@@ -32,3 +32,8 @@ export function relative(target: number, now: number): string {
     if (Math.abs(diff) < 60000) return 'just now';
     return diff < 0 ? `${duration(diff)} ago` : `in ${duration(diff)}`;
 }
+
+/** `20 Oct 2026`, in the time zone of the viewer unless one is given */
+export function formatDate(ms: number, timeZone?: string): string {
+    return new Intl.DateTimeFormat(undefined, { timeZone, day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(ms));
+}

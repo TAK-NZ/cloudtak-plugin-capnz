@@ -1,19 +1,19 @@
 import { ELEMENT, SUPPORTED_VERSION } from './constants.ts';
 
 /**
- * Whether the signature of the alert matches it, and whose it is. etl-capnz checks it and says (it has the alert as it came, which a
- * browser does not):
+ * What etl-capnz found when it checked the signature of the alert. It has the alert as it arrived, which a browser does not.
  *
  * - none: the alert is not signed
- * - verified: it matches, and the signer is one the ETL is set to trust
- * - untrusted: it matches, so the alert was not changed, but nothing says whose key it is
- * - expired: as verified, but the certificate is outside its dates
- * - unverified: it could not be checked
- * - invalid: it does not match, so the alert was changed after it was signed
+ * - valid: the signature matches the alert, and the certificate was in date when the alert was sent
+ * - expired: the signature matches the alert, but the certificate was out of date when the alert was sent
+ * - unverified: it could not be checked. Nothing says the alert was changed
+ * - invalid: it does not match. The alert was changed after it was signed, the signature is another alert's, or the publisher made a mistake
+ *
+ * A match says the alert is as it was signed, and not who signed it: nothing is trusted by key, since the publishers' certificates are self-signed.
  */
-export type SignatureState = 'none' | 'verified' | 'untrusted' | 'expired' | 'unverified' | 'invalid';
+export type SignatureState = 'none' | 'valid' | 'expired' | 'unverified' | 'invalid';
 
-const SIGNATURE_STATES: readonly string[] = ['none', 'verified', 'untrusted', 'expired', 'unverified', 'invalid'];
+const SIGNATURE_STATES: readonly string[] = ['none', 'valid', 'expired', 'unverified', 'invalid'];
 
 export interface Area {
     /** As the publisher wrote it. For NEMA a list of zones separated by `;` */
@@ -65,8 +65,8 @@ export interface Alert {
     /** Urgent, severe and certain, as the CAP-NZ technical standard says */
     highPriority: boolean;
     signature: SignatureState;
-    signer?: string;
-    signatureReason?: string;
+    /** When the certificate of the signature expires, in milliseconds */
+    certificateExpires?: number;
     /** The title of the feed the alert came from, and what the publisher says about the rights to it */
     channel?: string;
     rights?: string;
@@ -206,8 +206,7 @@ export function parseCap(properties: Record<string, unknown>): AlertResult | und
             highPriority: bool(attribute(element, 'highPriority')) ?? false,
             // A state that is not one of those is a state this plugin does not know, which is as good as not checked
             signature: (SIGNATURE_STATES.includes(signature) ? signature : 'unverified') as SignatureState,
-            signer: text(attribute(element, 'signer')),
-            signatureReason: text(attribute(element, 'signatureReason')),
+            certificateExpires: time(attribute(element, 'certificateExpires')),
             channel: text(attribute(element, 'channel')),
             rights: text(attribute(element, 'rights')),
             references: list(element.reference).filter(isNode).map((r) => ({

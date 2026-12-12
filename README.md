@@ -18,20 +18,21 @@ Publishers fill CAP differently. MetService gives an onset, a colour, a next upd
 * **How serious**: urgency, severity, certainty and the recommended response, each with what it means in a few words.
 * **Languages**: an alert with more than one language (the technical standard recommends English and te reo Māori) has a switch. The tab opens on the language of the device, else English. An alert that has several parts in one language shows each as a part.
 * **Long texts** are folded to a few lines with the whole message one tap away. Nothing is shortened or changed. MetService's Code of Practice asks for its alerts to be passed on without modification, so the plugin shows the text as it was written and says where it came from.
-* **Source and signature**: the issuer, the feed the alert came from, the licence the publisher states for it, a link to the alert on the publisher's site (an https link only), and what is known of the alert's digital signature.
+* **Source and signature**: the issuer, the feed the alert came from, the licence the publisher states for it, a link to the alert on the publisher's site (an https link only), and a line about the alert's digital signature when it has one.
 
 ### The signature
 
-MetService signs its alerts, and the CAP-NZ technical standard says an alert should be signed by its originator. The ETL checks the signature, because it has the alert as it arrived, and says one of:
+MetService signs its alerts, and the CAP-NZ technical standard says an alert should be signed by its originator. The ETL checks the signature, because it has the alert as it arrived, and the tab says what it found. A match says the alert is **as it was signed**. It does not say who signed it: a certificate can be made by anyone, and MetService's is self-signed with no published way to check it. That the alert is the publisher's comes from where the ETL fetched it, over HTTPS from the publisher's own feed. So there is nothing to set up, and nothing to do when a certificate is renewed.
 
-| State | What the tab says |
+| Found | What the tab says |
 | --- | --- |
-| Not signed | `Not signed` |
-| Verified | `Verified, signed by <name>`, in green. The signature matches and the signer is one that the ETL is set to trust |
-| Untrusted | The alert matches its signature, so it was not changed, but the signer is not confirmed. A certificate can be made by anyone, so this proves the text is as it was signed and not who signed it |
-| Expired | The signature matches, but the signer's certificate has expired |
-| Could not be checked | The signature uses something that is not accepted. Nothing says the alert was changed |
-| **Does not match** | A warning above everything else: the alert may have been changed after it was issued. It is still shown, as it was sent, because an alert that was changed may still be a warning someone needs |
+| Not signed | Nothing. Most publishers do not sign, and a line would say nothing about the alert |
+| Matches | `Signature matches the alert`, in the foot |
+| Matches, but the certificate was out of date when the alert was sent | `... but its certificate was out of date when it was sent (valid until <date>)`, in amber, in the foot |
+| Could not be checked | `The signature could not be checked`, in the foot |
+| **Does not match** | A notice above the alert: `This alert does not match its signature. That can happen when the publisher makes a mistake, or when the alert was changed after it was issued. If this alert matters to a decision, check it with <issuer>.` In amber and not red, because MetService calls its signature a courtesy that "consumers must not reject", and it has let its certificate lapse. The alert is shown as it was sent |
+
+An alert is never hidden because of its signature: an alert that was changed, or signed in a way that cannot be checked, may still be a warning that someone needs.
 
 ## The `cap` detail element
 
@@ -39,7 +40,7 @@ The ETL adds one element to the CoT of the centre point of each polygon of an al
 
 ```xml
 <cap version="1" identifier="2.49.0.0.554.0.severeweather.nz.20260417084015053.11" sender="https://www.metservice.com"
-     msgType="Update" status="Actual" sent="2026-04-17T08:40:15.000Z" highPriority="false" signature="untrusted"
+     msgType="Update" status="Actual" sent="2026-04-17T08:40:15.000Z" highPriority="false" signature="valid" certificateExpires="2026-10-20T22:45:56.000Z"
      channel="Metservice Public CAP Alerts" rights="Copyright ... Licensed under Creative Commons BY 4.0.">
   <reference sender="https://www.metservice.com" identifier="2.49.0.0.554.0.severeweather.nz.20260416215217405.9" sent="2026-04-16T21:52:17.000Z"/>
   <info category="Met" event="rain" urgency="Future" severity="Moderate" certainty="Likely" responseType="Monitor"
@@ -58,7 +59,7 @@ The ETL adds one element to the CoT of the centre point of each polygon of an al
 | `version` | `1`. The plugin shows a notice for any other value, and does not guess |
 | `msgType`, `status` | As CAP has them. Only `Actual` alerts reach the tab, and a `Cancel` is never shown |
 | `highPriority` | Whether the alert is high priority under CAP-NZ, as the ETL works it out |
-| `signature` | `none`, `verified`, `untrusted`, `expired`, `unverified` or `invalid`. `signer` is the name the ETL's operator gave a trusted key. A state the plugin does not know is treated as not checked |
+| `signature`, `certificateExpires` | `none`, `valid`, `expired`, `unverified` or `invalid`, and when the signing certificate expires (UTC). A state the plugin does not know, such as one a later version of the ETL adds, is treated as not checked |
 | `channel`, `rights` | The feed's title, and the rights it states for its alerts |
 | `reference` | The messages this one replaces |
 | `info` | One for each `<info>` block of the alert, so one for each language, or each part of an event. The times are UTC. `colour` is the publisher's (`ColourCodeHex`), else the colour of the severity (Minor yellow, Moderate orange, Severe red, Extreme dark red), and the tab uses it only when it is a hex colour. `web` is shown only when it is an https link |
@@ -99,9 +100,8 @@ The scripts work only from inside `app/plugins/`. The same lint and type checks 
 
 `test/fixtures/` holds alerts as the tab receives them, made by etl-capnz and carried through CloudTAK:
 
-* `metservice-orange`: the example alert of the [MetService CAP Feed User Guide](https://www.metservice.com/files/documents/cap/MetService-CAP-Feed-User-Guide-v1.2.pdf) v1.2, an Orange Heavy Rain Warning.
+* `metservice-orange` and `metservice-watch`: the two alerts that MetService still serves from its feed, an Orange Heavy Rain Warning and a Heavy Rain Watch of 17 April 2026, which are the examples of the [MetService CAP Feed User Guide](https://www.metservice.com/files/documents/cap/MetService-CAP-Feed-User-Guide-v1.2.pdf) v1.2. Their signatures are MetService's own, and match. `metservice-unsigned` is the first without its signature, and `metservice-tampered` is it with its text changed after it was signed.
 * `nema-tsunami`: the Emergency Mobile Alert for the tsunami advisory of 30 July 2025, as NEMA released it under the Official Information Act (OIA-2025/26-0064).
-* `metservice-signed-verified`, `metservice-signed-untrusted` and `metservice-tampered`: the MetService alert signed in the way MetService signs, with a key made for the tests and thrown away, and the same signed alert with its text changed.
 * `synthetic-minimal`, `synthetic-two-languages` and `synthetic-two-parts`: made-up alerts, for what the real ones do not show. No alert from GeoNet or from any other publisher was available, so the tab is made for the standard and not tested against theirs.
 
 ## Licence

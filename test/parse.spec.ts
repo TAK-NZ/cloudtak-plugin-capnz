@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import metservice from './fixtures/metservice-orange.json';
-import signedVerified from './fixtures/metservice-signed-verified.json';
-import signedUntrusted from './fixtures/metservice-signed-untrusted.json';
+import watch from './fixtures/metservice-watch.json';
+import unsigned from './fixtures/metservice-unsigned.json';
 import tampered from './fixtures/metservice-tampered.json';
 import nema from './fixtures/nema-tsunami.json';
 import twoLanguages from './fixtures/synthetic-two-languages.json';
@@ -10,7 +10,7 @@ import twoParts from './fixtures/synthetic-two-parts.json';
 import { hasCap, isUnsupported, parseCap } from '../lib/parse.ts';
 import type { Alert } from '../lib/parse.ts';
 import { categoryName, defaultLanguage, hint, languageName, signatureNote } from '../lib/labels.ts';
-import { duration, formatWhen, relative } from '../lib/format.ts';
+import { duration, formatDate, formatWhen, relative } from '../lib/format.ts';
 import { areaNames, areasOf, infosOf, languagesOf, startOf, timelineOf, timingOf } from '../lib/state.ts';
 
 const props = (feature: { properties: unknown }) => structuredClone(feature.properties) as Record<string, unknown>;
@@ -41,10 +41,11 @@ describe('parseCap', () => {
             msgType: 'Update',
             status: 'Actual',
             highPriority: false,
-            signature: 'none',
+            signature: 'valid',
             channel: 'Metservice Public CAP Alerts',
         });
         expect(alert.sent).toBe(Date.parse('2026-04-17T08:40:15.000Z'));
+        expect(alert.certificateExpires).toBe(Date.parse('2026-10-20T22:45:56.000Z'));
         expect(alert.rights).toMatch(/Creative Commons BY 4.0/);
         expect(alert.references).toEqual([{ identifier: '2.49.0.0.554.0.severeweather.nz.20260416215217405.9', sent: Date.parse('2026-04-16T21:52:17.000Z') }]);
         expect(alert.infos).toHaveLength(1);
@@ -99,14 +100,22 @@ describe('parseCap', () => {
     });
 
     it('reads each state of the signature', () => {
-        expect(alertOf(props(metservice)).signature).toBe('none');
-        expect(alertOf(props(signedVerified))).toMatchObject({ signature: 'verified', signer: 'MetService (test key)' });
-        expect(alertOf(props(signedUntrusted)).signature).toBe('untrusted');
+        expect(alertOf(props(unsigned)).signature).toBe('none');
+        expect(alertOf(props(unsigned)).certificateExpires).toBeUndefined();
+        expect(alertOf(props(metservice)).signature).toBe('valid');
+        expect(alertOf(props(watch)).signature).toBe('valid');
         expect(alertOf(props(tampered)).signature).toBe('invalid');
+        for (const state of ['expired', 'unverified']) {
+            const p = props(metservice);
+            (element(p)._attributes as Record<string, unknown>).signature = state;
+            expect(alertOf(p).signature, state).toBe(state);
+        }
     });
 
     it('treats a state it does not know as not checked, and a missing one as not signed', () => {
         const p = props(metservice);
+        (element(p)._attributes as Record<string, unknown>).signature = 'verified';
+        expect(alertOf(p).signature, 'a state of an earlier version').toBe('unverified');
         (element(p)._attributes as Record<string, unknown>).signature = 'bulletproof';
         expect(alertOf(p).signature).toBe('unverified');
         delete (element(p)._attributes as Record<string, unknown>).signature;
@@ -203,12 +212,25 @@ describe('labels', () => {
         expect(defaultLanguage([], 'en')).toBeUndefined();
     });
 
-    it('says what the signature means, and warns of one that does not match', () => {
-        expect(signatureNote(alertOf(props(metservice)))).toEqual({ text: 'Not signed', tone: 'quiet' });
-        expect(signatureNote(alertOf(props(signedVerified)))).toEqual({ text: 'Verified, signed by MetService (test key)', tone: 'good' });
-        expect(signatureNote(alertOf(props(signedUntrusted))).tone).toBe('quiet');
+    it('says what the signature means, in a line, and nothing for an alert that is not signed', () => {
+        expect(signatureNote(alertOf(props(unsigned)))).toBeUndefined();
+        expect(signatureNote(alertOf(props(nema)))).toBeUndefined();
+        expect(signatureNote(alertOf(props(metservice)))).toEqual({ text: 'Signature matches the alert', tone: 'ok' });
         expect(signatureNote(alertOf(props(tampered)))).toEqual({ text: 'The signature does not match this alert', tone: 'bad' });
-        expect(signatureNote({ ...alertOf(props(signedVerified)), signature: 'expired' }).tone).toBe('warn');
+        const p = props(metservice);
+        (element(p)._attributes as Record<string, unknown>).signature = 'unverified';
+        expect(signatureNote(alertOf(p))).toEqual({ text: 'The signature could not be checked', tone: 'quiet' });
+    });
+
+    it('says when the certificate of a signature that matches was out of date, and till when it was valid', () => {
+        const p = props(metservice);
+        (element(p)._attributes as Record<string, unknown>).signature = 'expired';
+        const note = signatureNote(alertOf(p));
+        expect(note?.tone).toBe('warn');
+        expect(note?.text).toContain('Signature matches the alert, but its certificate was out of date when it was sent');
+        expect(note?.text).toContain(`valid until ${formatDate(Date.parse('2026-10-20T22:45:56.000Z'))}`);
+        delete (element(p)._attributes as Record<string, unknown>).certificateExpires;
+        expect(signatureNote(alertOf(p))?.text).not.toContain('valid until');
     });
 });
 
@@ -287,6 +309,11 @@ describe('format', () => {
         expect(relative(NOW - 20 * 1000, NOW)).toBe('just now');
         expect(relative(NOW - 22 * 3600 * 1000, NOW)).toBe('22 hours ago');
         expect(relative(NOW + 3 * 24 * 3600 * 1000, NOW)).toBe('in 3 days');
+    });
+
+    it('writes a date', () => {
+        expect(formatDate(Date.parse('2026-10-20T22:45:56Z'), 'UTC')).toBe(new Intl.DateTimeFormat(undefined, { timeZone: 'UTC', day: 'numeric', month: 'short', year: 'numeric' }).format(new Date('2026-10-20')));
+        expect(formatDate(Date.parse('2026-10-20T22:45:56Z'), 'Pacific/Auckland')).toContain('21');
     });
 
     it('writes a time in the time zone it is given', () => {

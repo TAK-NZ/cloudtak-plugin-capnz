@@ -2,8 +2,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { mount } from '@vue/test-utils';
 import type { PluginAPI } from '@tak-ps/cloudtak';
 import metservice from './fixtures/metservice-orange.json';
-import signedVerified from './fixtures/metservice-signed-verified.json';
-import signedUntrusted from './fixtures/metservice-signed-untrusted.json';
+import watch from './fixtures/metservice-watch.json';
+import unsigned from './fixtures/metservice-unsigned.json';
 import tampered from './fixtures/metservice-tampered.json';
 import nema from './fixtures/nema-tsunami.json';
 import twoLanguages from './fixtures/synthetic-two-languages.json';
@@ -60,7 +60,7 @@ describe('CapTab', () => {
         expect(text).toContain('Source: Meteorological Service of New Zealand Limited');
         expect(text).toContain('via Metservice Public CAP Alerts');
         expect(text).toContain('Creative Commons BY 4.0');
-        expect(text).toContain('Not signed');
+        expect(text).toContain('Signature matches the alert');
         expect(text).not.toContain('High priority');
     });
 
@@ -189,31 +189,55 @@ describe('CapTab', () => {
         expect(wrapper.find('.seg').exists()).toBe(false);
     });
 
-    it('says what the signature means, for every state', () => {
-        expect(mountAt(signedVerified, MS_NOW).text()).toContain('Verified, signed by MetService (test key)');
-        expect(mountAt(signedVerified, MS_NOW).find('.sig').classes()).toContain('sig-good');
-        const untrusted = mountAt(signedUntrusted, MS_NOW);
-        expect(untrusted.text()).toContain('The signer is not confirmed');
-        expect(untrusted.text()).not.toContain('does not match');
-        expect(untrusted.find('.sig').classes()).toContain('sig-quiet');
-        expect(mountAt(metservice, MS_NOW, (f) => { element(f)._attributes.signature = 'expired'; element(f)._attributes.signer = 'MetService'; }).text())
-            .toContain('the certificate of MetService has expired');
-        expect(mountAt(metservice, MS_NOW, (f) => { element(f)._attributes.signature = 'unverified'; }).text()).toContain('could not be checked');
+    it('says what the signature means, in a quiet line, for each state', () => {
+        const valid = mountAt(metservice, MS_NOW);
+        expect(valid.find('.sig').text()).toBe('Signature matches the alert');
+        expect(valid.find('.sig').classes()).toContain('sig-ok');
+        expect(valid.text()).not.toContain('does not match');
+        const expired = mountAt(metservice, MS_NOW, (f) => { element(f)._attributes.signature = 'expired'; });
+        expect(expired.find('.sig').text()).toContain('its certificate was out of date when it was sent (valid until');
+        expect(expired.find('.sig').classes()).toContain('sig-warn');
+        // An expired certificate is a line for the foot, and nothing that is said before the alert
+        expect(expired.text().indexOf('Heavy Rain Warning')).toBeLessThan(expired.text().indexOf('out of date'));
+        expect(expired.find('.alert').exists()).toBe(false);
+        const unchecked = mountAt(metservice, MS_NOW, (f) => { element(f)._attributes.signature = 'unverified'; });
+        expect(unchecked.find('.sig').text()).toBe('The signature could not be checked');
+        expect(unchecked.find('.sig').classes()).toContain('sig-quiet');
+        expect(unchecked.find('.alert').exists()).toBe(false);
     });
 
-    it('warns first, and in words, when the signature does not match', () => {
+    it('says nothing about the signature of an alert that is not signed', () => {
+        for (const [f, now] of [[unsigned, MS_NOW], [nema, NEMA_NOW], [minimal, OTHER_NOW]] as const) {
+            const wrapper = mountAt(f, now);
+            expect(wrapper.find('.sig').exists()).toBe(false);
+            expect(wrapper.text()).not.toMatch(/signature|signed/i);
+        }
+    });
+
+    it('says in words, before the alert, when the signature does not match, and not in the colour of an emergency', () => {
         const wrapper = mountAt(tampered, MS_NOW);
         const text = wrapper.text();
-        expect(text).toContain('The signature does not match this alert');
-        expect(text).toContain('It may have been changed after Meteorological Service of New Zealand Limited issued it');
-        expect(text.indexOf('The signature does not match this alert')).toBeLessThan(text.indexOf('Heavy Rain Warning - Orange'));
+        expect(text).toContain('This alert does not match its signature');
+        expect(text).toContain('That can happen when the publisher makes a mistake, or when the alert was changed after it was issued');
+        expect(text).toContain('check it with Meteorological Service of New Zealand Limited');
+        expect(text.indexOf('This alert does not match its signature')).toBeLessThan(text.indexOf('Heavy Rain Warning - Orange'));
+        expect(wrapper.find('.sig').text()).toBe('The signature does not match this alert');
         expect(wrapper.find('.sig').classes()).toContain('sig-bad');
+        expect(wrapper.html()).not.toMatch(/\balert-danger\b|text-red/);
         // The alert is still there, as it was sent, with what it says
         expect(text).toContain('Expect 8 to 11 mm of rain');
-        // An alert whose signature matches, or that has none, has no such warning
-        for (const f of [metservice, signedVerified, signedUntrusted]) {
+        // An alert whose signature matches, or that has none, has no such notice
+        for (const f of [metservice, watch, unsigned]) {
             expect(mountAt(f, MS_NOW).text()).not.toContain('does not match');
         }
+    });
+
+    it('MetService\'s yellow Heavy Rain Watch, as it serves it, is Minor and yellow', () => {
+        const wrapper = mountAt(watch, MS_NOW);
+        expect(wrapper.text()).toContain('Heavy Rain Watch');
+        expect(wrapper.find('.level').text()).toBe('Minor');
+        expect(wrapper.find('.level').attributes('style')).toContain('background-color: rgb(255, 235, 24)');
+        expect(wrapper.text()).toContain('Possible');
     });
 
     it('links to the alert on the publisher\'s site, opening outside the app, and only to an https site', () => {

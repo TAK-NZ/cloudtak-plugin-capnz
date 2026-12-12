@@ -17,8 +17,9 @@
           "status": "Actual",
           "sent": "2026-04-17T08:40:15.000Z",
           "highPriority": false,
-          "signature": "none",
+          "signature": "valid",
           "scope": "Public",
+          "certificateExpires": "2026-10-20T22:45:56.000Z",
           "channel": "Metservice Public CAP Alerts",
           "rights": "Copyright Meteorological Service of New Zealand Limited, 2026. Licensed under Creative Commons BY 4.0."
         },

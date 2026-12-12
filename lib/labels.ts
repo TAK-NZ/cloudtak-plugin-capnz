@@ -1,4 +1,5 @@
-import type { Alert, Info, SignatureState } from './parse.ts';
+import { formatDate } from './format.ts';
+import type { Alert, Info } from './parse.ts';
 
 /** The CAP categories, in words */
 const CATEGORIES: Record<string, string> = {
@@ -83,15 +84,22 @@ export function defaultLanguage(infos: readonly Info[], device: string | undefin
         ?? languages[0];
 }
 
-/** The signature, in a line for the foot of the tab. `tone` says how much attention it needs */
-export function signatureNote(alert: Alert): { text: string; tone: 'good' | 'quiet' | 'warn' | 'bad' } {
-    const states: Record<SignatureState, { text: string; tone: 'good' | 'quiet' | 'warn' | 'bad' }> = {
-        verified: { text: `Verified${alert.signer ? `, signed by ${alert.signer}` : ''}`, tone: 'good' },
-        untrusted: { text: 'Signed, and the alert matches its signature. The signer is not confirmed', tone: 'quiet' },
-        expired: { text: `Signed, but the certificate${alert.signer ? ` of ${alert.signer}` : ''} has expired`, tone: 'warn' },
-        unverified: { text: 'Signed, but the signature could not be checked', tone: 'quiet' },
-        invalid: { text: 'The signature does not match this alert', tone: 'bad' },
-        none: { text: 'Not signed', tone: 'quiet' },
-    };
-    return states[alert.signature];
+/** How much attention a line about the signature needs */
+export type Tone = 'ok' | 'quiet' | 'warn' | 'bad';
+
+/**
+ * The signature, in a line for the foot of the tab. An alert that is not signed has none: most publishers do not sign, and the line would
+ * say nothing about the alert. A signature that does not match is the one that is said first, and that is for the tab to do
+ */
+export function signatureNote(alert: Alert): { text: string; tone: Tone } | undefined {
+    switch (alert.signature) {
+        case 'valid': return { text: 'Signature matches the alert', tone: 'ok' };
+        case 'expired': {
+            const until = alert.certificateExpires !== undefined ? ` (valid until ${formatDate(alert.certificateExpires)})` : '';
+            return { text: `Signature matches the alert, but its certificate was out of date when it was sent${until}`, tone: 'warn' };
+        }
+        case 'unverified': return { text: 'The signature could not be checked', tone: 'quiet' };
+        case 'invalid': return { text: 'The signature does not match this alert', tone: 'bad' };
+        default: return undefined;
+    }
 }
