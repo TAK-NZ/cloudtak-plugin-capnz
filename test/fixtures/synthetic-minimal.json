@@ -1,0 +1,51 @@
+{
+  "id": "synthetic.min",
+  "properties": {
+    "callsign": "Road closure: Desert Road (SH1) closed between Waiouru and Turangi",
+    "center": [
+      174,
+      -41,
+      0
+    ],
+    "extensions": {
+      "cap": {
+        "_attributes": {
+          "version": "1",
+          "identifier": "synthetic.min",
+          "sender": "alerts@example.invalid",
+          "msgType": "Alert",
+          "status": "Actual",
+          "sent": "2026-12-12T03:40:00.000Z",
+          "highPriority": false,
+          "signature": "none",
+          "scope": "Public"
+        },
+        "info": {
+          "_attributes": {
+            "category": "Transport",
+            "event": "Road closure",
+            "urgency": "Expected",
+            "severity": "Moderate",
+            "certainty": "Observed",
+            "senderName": "Example CDEM Group",
+            "colour": "#FF8918",
+            "colourName": "Orange"
+          },
+          "headline": {
+            "_text": "Road closure: Desert Road (SH1) closed between Waiouru and Turangi"
+          },
+          "description": {
+            "_text": "The Desert Road is closed in both directions because of snow and ice."
+          },
+          "area": {
+            "_attributes": {
+              "description": "Desert Road, between Waiouru and Turangi",
+              "polygons": "0",
+              "circles": "0"
+            }
+          }
+        }
+      }
+    }
+  }
+}

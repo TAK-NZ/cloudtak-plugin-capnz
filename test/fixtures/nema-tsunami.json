@@ -1,0 +1,55 @@
+{
+  "id": "2.49.0.0.554.2.403.403-0-center",
+  "properties": {
+    "callsign": "TSUNAMI - National Advisory BEACH AND MARINE",
+    "center": [
+      177.37350292994577,
+      -37.90495819536653,
+      0
+    ],
+    "extensions": {
+      "cap": {
+        "_attributes": {
+          "version": "1",
+          "identifier": "2.49.0.0.554.2.403.403",
+          "sender": "emergency.management@nema.govt.nz",
+          "msgType": "Alert",
+          "status": "Actual",
+          "sent": "2025-07-30T04:13:11.000Z",
+          "highPriority": true,
+          "signature": "none",
+          "scope": "Public",
+          "channel": "New Zealand Emergency Mobile Alert feed"
+        },
+        "info": {
+          "_attributes": {
+            "language": "en-US",
+            "category": "Geo",
+            "event": "Alert",
+            "urgency": "Immediate",
+            "severity": "Severe",
+            "certainty": "Observed",
+            "effective": "2025-07-30T04:13:11.000Z",
+            "expires": "2025-07-30T16:13:11.000Z",
+            "senderName": "National Emergency Management Agency",
+            "colour": "#FF181E",
+            "colourName": "Red"
+          },
+          "headline": {
+            "_text": "TSUNAMI - National Advisory BEACH AND MARINE"
+          },
+          "description": {
+            "_text": "TSUNAMI ADVISORY: Strong and unusual currents and unpredictable surges at the shore are expected following a magnitude 8.8 earthquake near Kamchatka, Russia. Strong currents and surges can injure and drown people. There is a danger to swimmers, surfers, people fishing, and anyone in or near the water close to the shore. People on boats, live- aboards and at marinas should leave their boats/vessels and move onto shore. Do not return to boats unless instructed by officials. IF YOU ARE ONSHORE, YOU DO NOT NEED TO EVACUATE. But STAY AWAY FROM THE WATER, including beaches, shore areas, harbours, marinas, rivers and estuaries. DO NOT GO SIGHTSEEING. This advisory is for all coastal areas of the North Island, Great Barrier Island, the South Island, Stewart Island and the Chatham Islands. For more information go to www.civildefence.govt.nz Issued by the National Emergency Management Agency at 4:12pm 30/07/2025."
+          },
+          "area": {
+            "_attributes": {
+              "description": "TS01: North Cape; TS02: Whangarei; TS03: North-east Auckland; TS04: Great Barrier Island; TS05: South-east Auckland; TS06: Coromandel Peninsula West; TS07: Coromandel Peninsula East; TS08: Western Bay of Plenty; TS09: Eastern Bay of Plenty; TS10: Gisborne North; TS11: Gisborne; TS12: Hawkes Bay; TS13: Napier; TS14a: Central Hawkes Bay; TS14b: Tararua; TS15: Masterton; TS16: South Wairarapa; TS17: Wellington; TS18: Kapiti; TS19: Manawatu; TS20a: Whanganui; TS20b: Hawera; TS21: New Plymouth; TS22: Waitomo; TS23: Waikato; TS24: West Auckland; TS25: Kaipara; TS26: East Marlborough; TS27: Kaikoura; TS28: Hurunui; TS29: Christchurch; TS30: Banks Peninsula; TS31: South Canterbury; TS32: Waitaki; TS33: Dunedin; TS34: Clutha; TS35: Southland; TS36: Stewart Island; TS37: Fiordland; TS38: Westland; TS39: Greymouth; TS40: Westport; TS41: Farewell Spit; TS42a: Tasman Bay; TS42b: Marlborough Sounds; TS43: Chatham Islands",
+              "polygons": "46",
+              "circles": "0"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,27 @@
+cloudtak-plugin-capnz
+
+This plugin is licensed under the GNU Affero General Public License v3.0 only. See LICENSE.
+
+The plugin imports the plugin API of the CloudTAK app (@tak-ps/cloudtak, which the app resolves to
+app/plugin.ts) and the app's own UI libraries, and it is compiled into the CloudTAK web bundle, so the
+built CloudTAK web bundle that includes it is a combined work under AGPL-3.0.
+
+Not affiliated
+The alerts are those of their publishers, such as the Meteorological Service of New Zealand (MetService),
+the National Emergency Management Agency (NEMA), CDEM Groups and Earth Sciences New Zealand (GeoNet).
+This project is not affiliated with, endorsed by or sponsored by any of them or by the TAK Product Center.
+It shows alerts that etl-capnz takes from their CAP feeds, and the tab names the issuer and the feed and
+passes the text of an alert on as it was written. The plugin does not call the feeds itself.
+
+Alerts are information, and the publisher's own channels are the authority. The tab says what is known of
+an alert's digital signature, which is not a guarantee that the alert is current or complete.
+
+Artwork and test material
+This repository contains no artwork. The icons are from @tabler/icons-vue. The fixtures in test/fixtures
+are the example alert of the MetService CAP Feed User Guide v1.2, an Emergency Mobile Alert that NEMA
+released under the Official Information Act 1982 (response OIA-2025/26-0064), and alerts made for the tests.
+The signed fixtures were signed with a key made for the tests, which was not kept.
+
+Third-party material
+The plugin uses icons from @tabler/icons-vue (MIT, https://tabler.io/icons), which is a dependency of
+the CloudTAK app and is not bundled in this repository.

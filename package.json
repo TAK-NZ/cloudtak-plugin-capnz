@@ -1,0 +1,13 @@
+{
+  "name": "cloudtak-plugin-capnz",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "CloudTAK plugin: an Alert tab on the page of a CAP-NZ alert, with when it applies, what is happening, what to do, where, how serious, and who issued it",
+  "license": "AGPL-3.0-only",
+  "main": "index.ts",
+  "scripts": {
+    "lint": "cd ../.. && npx eslint --config eslint.config.js plugins/cloudtak-plugin-capnz",
+    "check": "cd ../.. && npx vue-tsc",
+    "test": "cd ../.. && npx vitest run plugins/cloudtak-plugin-capnz"
+  }
+}

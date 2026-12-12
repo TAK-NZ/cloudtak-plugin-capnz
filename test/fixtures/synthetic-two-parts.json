@@ -1,0 +1,78 @@
+{
+  "id": "synthetic.parts-0-center",
+  "properties": {
+    "callsign": "Strong wind from Friday",
+    "center": [
+      174.5,
+      -39.5,
+      0
+    ],
+    "extensions": {
+      "cap": {
+        "_attributes": {
+          "version": "1",
+          "identifier": "synthetic.parts",
+          "sender": "alerts@example.invalid",
+          "msgType": "Alert",
+          "status": "Actual",
+          "sent": "2026-12-12T03:40:00.000Z",
+          "highPriority": false,
+          "signature": "none",
+          "scope": "Public"
+        },
+        "info": [
+          {
+            "_attributes": {
+              "language": "en-NZ",
+              "category": "Met",
+              "event": "Wind",
+              "urgency": "Future",
+              "severity": "Moderate",
+              "certainty": "Likely",
+              "colour": "#FF8918",
+              "colourName": "Orange"
+            },
+            "headline": {
+              "_text": "Strong wind from Friday"
+            },
+            "description": {
+              "_text": "Gusts to 110 km/h."
+            },
+            "area": {
+              "_attributes": {
+                "description": "Wellington",
+                "polygons": "1",
+                "circles": "0"
+              }
+            }
+          },
+          {
+            "_attributes": {
+              "language": "en-NZ",
+              "category": "Met",
+              "event": "Wind",
+              "urgency": "Future",
+              "severity": "Severe",
+              "certainty": "Possible",
+              "colour": "#FF181E",
+              "colourName": "Red"
+            },
+            "headline": {
+              "_text": "Severe gales on Saturday"
+            },
+            "description": {
+              "_text": "Gusts to 140 km/h are possible."
+            },
+            "area": {
+              "_attributes": {
+                "description": "Wairarapa coast",
+                "polygons": "1",
+                "circles": "0"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

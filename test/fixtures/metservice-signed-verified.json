@@ -1,0 +1,72 @@
+{
+  "id": "2.49.0.0.554.0.severeweather.nz.20260417084015053.11-center",
+  "properties": {
+    "callsign": "Heavy Rain Warning - Orange",
+    "center": [
+      174.881268966563,
+      -38.89752250600986,
+      0
+    ],
+    "extensions": {
+      "cap": {
+        "_attributes": {
+          "version": "1",
+          "identifier": "2.49.0.0.554.0.severeweather.nz.20260417084015053.11",
+          "sender": "https://www.metservice.com",
+          "msgType": "Update",
+          "status": "Actual",
+          "sent": "2026-04-17T08:40:15.000Z",
+          "highPriority": false,
+          "signature": "verified",
+          "scope": "Public",
+          "signer": "MetService (test key)",
+          "signerSubject": "C=NZ, O=TEST ONLY - not a real alerting authority, CN=cap.signer.test.invalid",
+          "certificateFingerprint": "65fd7dbf9f007dc5eb62c98c2a5e06fa3aba50bda5c87d5ebda92ff30a03ce10",
+          "keyFingerprint": "1b6e6df6cbb0b5fa244a9cd6c3f974b3165c35bbe7eed7a9b0faec503f1e5351",
+          "channel": "Metservice Public CAP Alerts"
+        },
+        "info": {
+          "_attributes": {
+            "category": "Met",
+            "event": "rain",
+            "urgency": "Future",
+            "severity": "Moderate",
+            "certainty": "Likely",
+            "responseType": "Monitor",
+            "onset": "2026-04-17T22:00:00.000Z",
+            "expires": "2026-04-18T17:00:00.000Z",
+            "senderName": "Meteorological Service of New Zealand Limited",
+            "web": "https://metservice.com/warnings/home",
+            "colour": "#FF8918",
+            "colourName": "Orange",
+            "nextUpdate": "2026-04-17T22:00:00.000Z",
+            "chanceOfUpgrade": "Low"
+          },
+          "headline": {
+            "_text": "Heavy Rain Warning - Orange"
+          },
+          "description": {
+            "_text": "Expect 80 to 110 mm of rain, likely more about Taranaki Maunga. Peaks rates of 15 to 25 mm/h in possible thunderstorms, and a low risk of localised downpours of 25 to 40 mm/h. Impact: Streams and rivers may rise rapidly. Surface flooding, slips, and difficult driving conditions possible. Chance of upgrading to a Red Warning: Low."
+          },
+          "instruction": {
+            "_text": "Action: Clear your drains and gutters to prepare for heavy rain. Avoid low-lying areas and drive cautiously."
+          },
+          "area": {
+            "_attributes": {
+              "description": "Taranaki north of about Eltham, also the King Country",
+              "polygons": "1",
+              "circles": "0"
+            }
+          }
+        },
+        "reference": {
+          "_attributes": {
+            "sender": "https://www.metservice.com",
+            "identifier": "2.49.0.0.554.0.severeweather.nz.20260416215217405.9",
+            "sent": "2026-04-16T21:52:17.000Z"
+          }
+        }
+      }
+    }
+  }
+}

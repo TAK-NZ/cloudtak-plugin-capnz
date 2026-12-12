@@ -1,0 +1,89 @@
+{
+  "id": "synthetic.multi-center",
+  "properties": {
+    "callsign": "Flooding expected in the northern valley",
+    "center": [
+      174.5,
+      -39.5,
+      0
+    ],
+    "extensions": {
+      "cap": {
+        "_attributes": {
+          "version": "1",
+          "identifier": "synthetic.multi",
+          "sender": "alerts@example.invalid",
+          "msgType": "Alert",
+          "status": "Actual",
+          "sent": "2026-12-12T03:40:00.000Z",
+          "highPriority": true,
+          "signature": "none",
+          "scope": "Public",
+          "channel": "Example feed"
+        },
+        "info": [
+          {
+            "_attributes": {
+              "language": "en-NZ",
+              "category": "Met",
+              "event": "Flood",
+              "urgency": "Expected",
+              "severity": "Severe",
+              "certainty": "Likely",
+              "responseType": "Prepare",
+              "senderName": "Example CDEM Group",
+              "colour": "#FF181E",
+              "colourName": "Red"
+            },
+            "headline": {
+              "_text": "Flooding expected in the northern valley"
+            },
+            "description": {
+              "_text": "Rivers will rise over the next six hours.\nThe road to the coast may be cut."
+            },
+            "instruction": {
+              "_text": "Move to higher ground and take your pets."
+            },
+            "area": {
+              "_attributes": {
+                "description": "Northern valley",
+                "polygons": "1",
+                "circles": "0"
+              }
+            }
+          },
+          {
+            "_attributes": {
+              "language": "mi-NZ",
+              "category": "Met",
+              "event": "Waipuke",
+              "urgency": "Expected",
+              "severity": "Severe",
+              "certainty": "Likely",
+              "responseType": "Prepare",
+              "senderName": "Example CDEM Group",
+              "colour": "#FF181E",
+              "colourName": "Red"
+            },
+            "headline": {
+              "_text": "Te waipuke e tūmanakohia ana"
+            },
+            "description": {
+              "_text": "Ka piki ngā awa i roto i ngā haora e ono e heke mai nei."
+            },
+            "instruction": {
+              "_text": "Haere ki te whenua teitei."
+            },
+            "area": {
+              "_attributes": {
+                "description": "Te raki",
+                "polygons": "1",
+                "circles": "0"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}
