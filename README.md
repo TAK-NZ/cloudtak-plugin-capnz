@@ -70,7 +70,7 @@ A part that is missing is left out, and XML has no lists, so the plugin treats a
 
 ## Requirements
 
-The [TAK-NZ CloudTAK fork](https://github.com/TAK-NZ/CloudTAK). Without the pieces below the plugin still loads, and each missing piece means there is no tab to show.
+The [TAK-NZ CloudTAK fork](https://github.com/TAK-NZ/CloudTAK). Without the pieces below the plugin still loads, and each missing piece means there is no tab to show. The times of an alert (when it was issued, starts and ends, the next update, and the date its certificate is valid until) are shown by the app's time formatter (`api.time`), in the time zone and on the clock of the user's settings, with the zone named; a CloudTAK without it shows them in the time zone of the device.
 
 * **Marker tabs** (`cotTabs`) add the tab to a marker's page. A CloudTAK without them gets no tab.
 * **The `cap` element reaches the browser** as `properties.extensions.cap`, which needs `cap` in the fork's `EXTENSION_ELEMENTS`. Without it no marker has a tab.
