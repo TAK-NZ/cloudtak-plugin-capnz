@@ -36,7 +36,7 @@ An alert is never hidden because of its signature: an alert that was changed, or
 
 ## The `cap` detail element
 
-The ETL adds one element to the CoT of the centre point of each polygon of an alert, which CloudTAK carries as `properties.extensions.cap` (the fork's `EXTENSION_ELEMENTS` list in `api/common/detail-extensions.ts` names it). ATAK ignores a detail element it does not know. The invisible polygon marker does not have it, and the polygons are not in it: they are the marker's geometry. Version 1:
+The ETL adds one element to the CoT of both the centre point and the polygon marker of each polygon of an alert, so the tab shows whichever is selected, which CloudTAK carries as `properties.extensions.cap` (the fork's `EXTENSION_ELEMENTS` list in `api/common/detail-extensions.ts` names it). ATAK ignores a detail element it does not know. The polygons are not in it: they are the marker's geometry. Version 1:
 
 ```xml
 <cap version="1" identifier="2.49.0.0.554.0.severeweather.nz.20260417084015053.11" sender="https://www.metservice.com"
